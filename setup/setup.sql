@@ -1,0 +1,75 @@
+-- placito_project/setup/setup.sql
+CREATE DATABASE IF NOT EXISTS placito_db DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE placito_db;
+
+-- USERS
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(150) NOT NULL,
+  email VARCHAR(200) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('user','admin') DEFAULT 'user',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- JOBS
+CREATE TABLE IF NOT EXISTS jobs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  company VARCHAR(255),
+  rating FLOAT DEFAULT 0,
+  location VARCHAR(255),
+  salary VARCHAR(100),
+  applicants INT DEFAULT 0,
+  posted_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  job_type VARCHAR(100),
+  category VARCHAR(100),
+  description TEXT
+) ENGINE=InnoDB;
+
+-- JOB SKILLS
+CREATE TABLE IF NOT EXISTS job_skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  job_id INT NOT NULL,
+  skill VARCHAR(100),
+  FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- COURSES
+CREATE TABLE IF NOT EXISTS courses (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  mode VARCHAR(100),
+  level VARCHAR(100),
+  instructor VARCHAR(150),
+  duration VARCHAR(100),
+  lessons INT DEFAULT 0,
+  students INT DEFAULT 0,
+  rating FLOAT DEFAULT 0,
+  price INT DEFAULT 0,
+  discount INT DEFAULT 0,
+  tag VARCHAR(100)
+) ENGINE=InnoDB;
+
+-- RESOURCES
+CREATE TABLE IF NOT EXISTS resources (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  category VARCHAR(100),
+  downloads INT DEFAULT 0,
+  rating FLOAT DEFAULT 0,
+  time_info VARCHAR(100),
+  format VARCHAR(50),
+  file_url TEXT
+) ENGINE=InnoDB;
+
+-- APPLICATIONS (job applications)
+CREATE TABLE IF NOT EXISTS applications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  job_id INT NOT NULL,
+  user_name VARCHAR(150),
+  user_email VARCHAR(200),
+  resume_path VARCHAR(255),
+  applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (job_id) REFERENCES jobs(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
